@@ -63,7 +63,13 @@ poetry add "git+ssh://git@github.com/Foxfactory-pl/foxfactory-analytics-django.g
 
 Some notes on access:
 
-- **On your own machine:** your usual GitHub SSH key works if it can read the repo.
+- **On your own machine:** your usual GitHub SSH key works if it can read the repo. If the key
+  with access is set only for some directories (`includeIf "gitdir:..."` with
+  `core.sshCommand`), it won't apply here. pip and uv clone into a temp or cache directory
+  outside those folders. In that case run the install with the key given explicitly, in your
+  local terminal:
+  `GIT_SSH_COMMAND="ssh -i ~/path/to/key" pip install -r requirements.txt`. You can also add a
+  `Host github.com` / `IdentityFile` entry to `~/.ssh/config`.
 - **On a server:** the simplest way is a read-only **deploy key**. On the server, as the user
   that runs `pip install`, create one with `ssh-keygen -t ed25519 -f ~/.ssh/foxfactory_analytics`.
   Then add the `.pub` part on GitHub under *repo -> Settings -> Deploy keys*.

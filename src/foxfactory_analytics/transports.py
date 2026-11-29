@@ -70,7 +70,7 @@ class ThreadTransport(Transport):
         self._thread: threading.Thread | None = None
         self._pid = os.getpid()
         self._stopping = threading.Event()
-        self._dropped_warned = 0.0
+        self._dropped_warned: float | None = None  # monotonic time of the last warning
 
     def send(self, event: Event) -> None:
         self._ensure_thread()
@@ -78,7 +78,7 @@ class ThreadTransport(Transport):
             self._queue.put_nowait(event)
         except queue.Full:
             now = time.monotonic()
-            if now - self._dropped_warned > 60:
+            if self._dropped_warned is None or now - self._dropped_warned > 60:
                 self._dropped_warned = now
                 logger.warning(
                     "Analytics: queue full (%d events), dropping events", self.config.max_queue_size
