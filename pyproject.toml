@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foxfactory-analytics-django"
+version = "0.1.0"
+description = "Send server-side events from Django to Foxfactory Analytics."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "LicenseRef-Proprietary"
+authors = [{ name = "Foxfactory" }]
+classifiers = [
+    "Framework :: Django",
+    "Framework :: Django :: 4.2",
+    "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
+    "Programming Language :: Python :: 3",
+    "Private :: Do Not Upload",
+]
+dependencies = ["Django>=4.2"]
+
+[project.optional-dependencies]
+celery = ["celery>=5.3"]
+dev = ["pytest>=8", "pytest-django>=4.8", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://github.com/Foxfactory-pl/foxfactory-analytics-django"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+foxfactory_analytics = ["py.typed"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
