@@ -39,10 +39,10 @@ tag. Add one of these lines to your project's `requirements.txt`:
 
 ```text
 # Over SSH: works wherever the machine has a GitHub SSH key with access to the repo
-foxfactory-analytics-django @ git+ssh://git@github.com/Foxfactory-pl/foxfactory-analytics-django.git@v0.1.0
+foxfactory-analytics-django @ git+ssh://git@github.com/Foxfactory-pl/foxfactory-analytics-django.git@v0.1.1
 
 # Over HTTPS with a token, e.g. in CI or Docker builds (pip expands ${VAR} in requirements files)
-foxfactory-analytics-django @ git+https://${GITHUB_TOKEN}@github.com/Foxfactory-pl/foxfactory-analytics-django.git@v0.1.0
+foxfactory-analytics-django @ git+https://${GITHUB_TOKEN}@github.com/Foxfactory-pl/foxfactory-analytics-django.git@v0.1.1
 ```
 
 To use the Celery transport, install with the extra: `foxfactory-analytics-django[celery] @ git+ssh://...`.
@@ -50,15 +50,15 @@ To use the Celery transport, install with the extra: `foxfactory-analytics-djang
 Other tools:
 
 ```bash
-pip install "foxfactory-analytics-django @ git+ssh://git@github.com/Foxfactory-pl/foxfactory-analytics-django.git@v0.1.0"
+pip install "foxfactory-analytics-django @ git+ssh://git@github.com/Foxfactory-pl/foxfactory-analytics-django.git@v0.1.1"
 ```
 
 ```bash
-uv add "foxfactory-analytics-django @ git+ssh://git@github.com/Foxfactory-pl/foxfactory-analytics-django.git" --tag v0.1.0
+uv add "foxfactory-analytics-django @ git+ssh://git@github.com/Foxfactory-pl/foxfactory-analytics-django.git" --tag v0.1.1
 ```
 
 ```bash
-poetry add "git+ssh://git@github.com/Foxfactory-pl/foxfactory-analytics-django.git#v0.1.0"
+poetry add "git+ssh://git@github.com/Foxfactory-pl/foxfactory-analytics-django.git#v0.1.1"
 ```
 
 Some notes on access:
@@ -371,7 +371,7 @@ To release, bump `version` in `pyproject.toml` and `__version__` in
 `requirements.txt`:
 
 ```bash
-git tag v0.1.0 && git push origin main v0.1.0
+git tag v0.1.1 && git push origin main v0.1.1
 ```
 
 The server API this package talks to is documented in the analytics repository's

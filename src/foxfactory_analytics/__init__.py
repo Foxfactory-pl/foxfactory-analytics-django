@@ -5,7 +5,7 @@ from foxfactory_analytics import track
 track("signup", {"plan": "pro"}, request=request)
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from .events import Event  # noqa: E402
 from .exceptions import AnalyticsError, APIError, InvalidEvent  # noqa: E402

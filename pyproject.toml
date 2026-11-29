@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "foxfactory-analytics-django"
-version = "0.1.0"
+version = "0.1.1"
 description = "Send server-side events from Django to Foxfactory Analytics."
 readme = "README.md"
 requires-python = ">=3.10"
